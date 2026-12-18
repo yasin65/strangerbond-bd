@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="Meet someone new. Anonymous text and video chat on StrangerBond BD.">
+  <title>StrangerBond BD — Meet someone new</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="ambient a1"></div><div class="ambient a2"></div>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">✦</span><span>StrangerBond <b>BD</b></span></a>
+    <div class="top-right"><span class="live-dot"></span><span id="onlineCount">Connecting…</span><button class="icon-btn" id="rulesBtn" aria-label="Safety rules">ⓘ</button></div>
+  </header>
+
+  <main class="shell">
+    <section class="intro">
+      <div class="eyebrow"><span></span> YOUR NEXT CONVERSATION STARTS HERE</div>
+      <h1>Meet someone<br><em>unexpected.</em></h1>
+      <p class="sub">Real conversations. Random connections. No profiles, no pressure.</p>
+    </section>
+
+    <section class="workspace">
+      <div class="mode-row">
+        <button class="mode active" data-mode="text"><span>☷</span> Text chat</button>
+        <button class="mode" data-mode="video"><span>▣</span> Video chat</button>
+        <span class="private-label">◈ Anonymous by default</span>
+      </div>
+
+      <div class="chat-card">
+        <div class="chat-main">
+          <div class="chat-status"><span class="status-dot" id="statusDot"></span><span id="statusText">Ready when you are</span><span class="secure">🔒 Private session</span></div>
+          <div class="video-stage" id="videoStage" hidden>
+            <div class="video-placeholder" id="remotePlaceholder"><div class="avatar">✦</div><strong>Waiting for a connection</strong><small>Your stranger will appear here</small></div>
+            <video id="remoteVideo" autoplay playsinline></video>
+            <div class="local-wrap"><video id="localVideo" autoplay muted playsinline></video><span>You</span></div>
+            <div class="video-tools"><button id="micBtn" title="Toggle microphone">🎙</button><button id="camBtn" title="Toggle camera">▣</button></div>
+          </div>
+          <div class="messages" id="messages">
+            <div class="welcome-message"><div class="welcome-icon">✧</div><h2>A little hello can go a long way.</h2><p>Tap <b>Start chatting</b> to meet a random person.</p></div>
+          </div>
+          <form class="composer" id="messageForm">
+            <input id="messageInput" maxlength="1000" placeholder="Say something kind…" autocomplete="off" disabled>
+            <button type="submit" id="sendBtn" disabled aria-label="Send message">↑</button>
+          </form>
+          <div class="chat-foot"><span>Be kind. Respect boundaries.</span><span>Enter ↵ to send</span></div>
+        </div>
+        <aside class="side-panel">
+          <div class="stranger-card">
+            <div class="stranger-art"><span class="orbit o1"></span><span class="orbit o2"></span><div class="stranger-symbol">?</div></div>
+            <div class="stranger-meta"><span class="tiny-label">YOUR CHAT PARTNER</span><strong id="partnerName">The next stranger</strong><small id="partnerState">Not connected yet</small></div>
+          </div>
+          <div class="connection-note"><span class="shield">♢</span><div><b>Your identity stays yours</b><p>We don't ask for your name or profile to start a chat.</p></div></div>
+          <div class="action-stack">
+            <button class="primary-btn" id="startBtn"><span>✦</span> Start chatting</button>
+            <button class="secondary-btn" id="nextBtn" disabled>↗ &nbsp; Next stranger</button>
+            <button class="report-btn" id="reportBtn" disabled>⚑ &nbsp; Report this user</button>
+          </div>
+          <div class="tip"><b>✧ Conversation starter</b><p id="starterText">What's one small thing that made you smile today?</p><button id="newStarter">Try another ↻</button></div>
+        </aside>
+      </div>
+    </section>
+    <footer><span>© 2026 StrangerBond BD</span><span>Made for good conversations <i>♥</i></span><a href="#" id="privacyBtn">Privacy & safety</a></footer>
+  </main>
+
+  <div class="modal-backdrop" id="modal" hidden>
+    <div class="modal"><button class="modal-close" id="closeModal">×</button><div class="modal-icon">♢</div><h2>Keep it friendly. Keep it safe.</h2>
+      <ul><li>Never share passwords, financial details, or your home address.</li><li>Don't share personal photos or information with strangers.</li><li>Be respectful. Leave or report anyone who makes you uncomfortable.</li><li>Video chat requires camera and microphone permission.</li></ul>
+      <p class="modal-note">This is an early-stage community tool. Reporting is a basic in-memory feature, not a staffed moderation service. Use care and don't use this service if you are under 18.</p>
+      <button class="primary-btn full" id="gotIt">I understand</button>
+    </div>
+  </div>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/app.js"></script>
+</body></html>
